@@ -29,7 +29,8 @@ This ETL connects to the AISHub REST API to receive vessel position and static d
 |-----------|-------------|---------|
 | `API_KEY` | AISHub API key from aishub.net | Required |
 | `BOUNDING_BOX` | Bounding box as minLat,maxLat,minLon,maxLon | `-48.0,-34.0,166.0,179.0` (NZ waters) |
-| `API_URL` | Custom API URL (default: AISHub) | `http://data.aishub.net/ws.php` |
+| `API_URL` | Custom API URL (default: AISHub) | `https://data.aishub.net/ws.php` |
+| `MAX_VESSEL_AGE_MINUTES` | Only fetch vessels updated within this many minutes (sent as `maxage`). Supported by the TAK-NZ ais-proxy, which caps it at its own retention (default 60 minutes). AISHub and other APIs ignore it. | `60` |
 | `HOME_FLAG` | Home flag MID code for affiliation determination | `512` (New Zealand) |
 | `VESSEL_OVERRIDES` | Vessel-specific CoT type and icon overrides by MMSI | `[]` |
 | `DEBUG` | Enable debug logging | `false` |

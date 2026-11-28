@@ -90,7 +90,12 @@ const Env = Type.Object({
     }),
     'API_URL': Type.String({
         description: 'Custom API URL (default: AISHub)',
-        default: 'http://data.aishub.net/ws.php'
+        default: 'https://data.aishub.net/ws.php'
+    }),
+    'MAX_VESSEL_AGE_MINUTES': Type.Integer({
+        description: 'Only fetch vessels updated within this many minutes. Sent to the API as maxage. Supported by the TAK-NZ ais-proxy, which caps it at its own retention (default 60 minutes); other APIs, including AISHub, ignore it.',
+        default: 60,
+        minimum: 1
     }),
     'HOME_FLAG': Type.String({
         description: 'Home flag MID code for affiliation determination',
@@ -445,6 +450,9 @@ export default class Task extends ETL {
             url.searchParams.append('latmax', maxLat.toString());
             url.searchParams.append('lonmin', minLon.toString());
             url.searchParams.append('lonmax', maxLon.toString());
+            if (env.MAX_VESSEL_AGE_MINUTES !== undefined) {
+                url.searchParams.append('maxage', env.MAX_VESSEL_AGE_MINUTES.toString());
+            }
 
             if (env.DEBUG) {
                 const sanitizedUrl = url.toString().replace(/[\r\n\t\x00-\x1f\x7f-\x9f]/g, ' ').substring(0, 200);

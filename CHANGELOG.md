@@ -12,6 +12,7 @@
 ### v1.2.0
 :tada: **Added**
 - `MAX_VESSEL_AGE_MINUTES` setting, default 60. It is sent to the API as `maxage` so only vessels updated within that time are returned. The TAK-NZ ais-proxy supports it and caps it at its own vessel retention, which is now 60 minutes by default; AISHub and other APIs ignore it
+- SENTINEL (MMSI 512003161) added to `NZ-PubSafety-Vessels.csv` as a harbor master vessel
 
 :rocket: **Changed**
 - The default `API_URL` is now `https://data.aishub.net/ws.php` instead of `http://`

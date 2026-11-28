@@ -24,12 +24,15 @@ test('Incoming Input schema', async () => {
         'API_KEY',
         'BOUNDING_BOX',
         'API_URL',
+        'MAX_VESSEL_AGE_MINUTES',
         'HOME_FLAG',
         'VESSEL_OVERRIDES',
         'DEBUG'
     ]) {
         assert.ok(schema.properties[key], `Env schema missing property: ${key}`);
     }
+    assert.equal(schema.properties.MAX_VESSEL_AGE_MINUTES.default, 60);
+    assert.equal(schema.properties.API_URL.default, 'https://data.aishub.net/ws.php');
 });
 
 test('Incoming Output schema', async () => {

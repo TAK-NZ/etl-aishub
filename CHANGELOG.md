@@ -9,6 +9,18 @@
 - :tada: when adding new features
 
 ## Version History
+### v1.2.1
+:bug: **Fixed**
+- Submit features with the `default` Output schema, so CloudTAK styles them with the layer's Field Mappings instead of the legacy Styles. Without a `schema`, `@tak-ps/etl` posts to the legacy `/layer/<id>/cot` endpoint, which only applies the layer's Styles and ignores its Mappings. The task publishes a single unnamed Output schema, which `@tak-ps/etl` exposes as `default`. Includes the empty submissions sent when there are no vessels or the request fails
+
+:rocket: **Changed**
+- **Action required:** a layer that styled this ETL with the legacy Styles needs equivalent Mappings (schema `default`, destination `CoreFeature`) before it upgrades, including a default Mapping with a null query. Features without a matching Mapping are still delivered as CoT, but unstyled
+
+:white_check_mark: **Tests**
+- Test that the task publishes the submitted schema (`test/schema.test.ts`)
+
+:arrow_up: **Dependencies**
+- Update dependencies: `@tak-ps/etl` 11.4.1, `eslint` 10.16.0, `typescript-eslint` 8.75.0, and raise the ranges in `package.json` to match. `npm audit` reports 0 vulnerabilities, so the `npm audit --production` CI step passes. `typescript` stays on 6.0.3, as `typescript-eslint` requires below 6.1.0
 ### v1.2.0
 :tada: **Added**
 - `MAX_VESSEL_AGE_MINUTES` setting, default 60. It is sent to the API as `maxage` so only vessels updated within that time are returned. The TAK-NZ ais-proxy supports it and caps it at its own vessel retention, which is now 60 minutes by default; AISHub and other APIs ignore it

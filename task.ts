@@ -140,6 +140,11 @@ const AISHubVessel = Type.Object({
     ETA: Type.Optional(Type.String())
 });
 
+// The task publishes a single unnamed Output schema, which @tak-ps/etl exposes under this id.
+// A submission that names it is styled by the layer's CloudTAK Field Mappings for it; one that
+// does not is posted to the legacy /cot endpoint, which only applies the layer's legacy Styles
+export const OUTPUT_SCHEMA_ID = 'default';
+
 export default class Task extends ETL {
     static name = 'etl-aishub';
     static flow = [DataFlowType.Incoming];
@@ -476,6 +481,7 @@ export default class Task extends ETL {
                 console.log('No vessels returned from AISHub API');
                 await this.submit({
                     type: 'FeatureCollection' as const,
+                    schema: OUTPUT_SCHEMA_ID,
                     features: []
                 });
                 return;
@@ -560,7 +566,7 @@ export default class Task extends ETL {
             };
 
             console.log(`Submitting ${features.length} vessels to TAK${filteredCount > 0 ? ` (filtered ${filteredCount} invalid MMSIs)` : ''}`);
-            await this.submit(fc);
+            await this.submit({ ...fc, schema: OUTPUT_SCHEMA_ID });
             
         } catch (error) {
             if (error instanceof TypeError) {
@@ -575,6 +581,7 @@ export default class Task extends ETL {
             }
             await this.submit({
                 type: 'FeatureCollection' as const,
+                schema: OUTPUT_SCHEMA_ID,
                 features: []
             });
         }

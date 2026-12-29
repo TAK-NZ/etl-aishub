@@ -13,6 +13,8 @@
 ### v1.2.2
 :bug: **Fixed**
 - Leave `course` and `speed` out when a vessel does not report them (no value, COG 360 or SOG 102.3). Both were sent as 0. Newer versions of `@tak-ps/node-cot` in CloudTAK write a 0 to the CoT, so those vessels would have shown as stopped and heading north
+:arrow_up: **Dependencies**
+- Update dependencies: `@tak-ps/etl` 11.6.0, `eslint` 10.17.0, `typescript-eslint` 8.79.0 and `tsx` 4.23.18. `npm audit` reports 0 vulnerabilities
 ### v1.2.1
 :bug: **Fixed**
 - Submit features with the `default` Output schema, so CloudTAK styles them with the layer's Field Mappings instead of the legacy Styles. Without a `schema`, `@tak-ps/etl` posts to the legacy `/layer/<id>/cot` endpoint, which only applies the layer's Styles and ignores its Mappings. The task publishes a single unnamed Output schema, which `@tak-ps/etl` exposes as `default`. Includes the empty submissions sent when there are no vessels or the request fails

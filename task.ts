@@ -145,6 +145,19 @@ const AISHubVessel = Type.Object({
 // does not is posted to the legacy /cot endpoint, which only applies the layer's legacy Styles
 export const OUTPUT_SCHEMA_ID = 'default';
 
+/**
+ * `course` (degrees) and `speed` (m/s) of a vessel.
+ * An unknown value is left out. CloudTAK reads `null` (which is how `NaN` is sent) as 0,
+ * and a 0 is drawn as due north or stopped.
+ * AIS reports "not available" as COG 360 and SOG 102.3 knots, the AIS proxy as `null`.
+ */
+export function trackProperties(cog?: number | null, sog?: number | null): { course?: number; speed?: number } {
+    return {
+        ...(Number.isFinite(cog) && Number(cog) < 360 ? { course: Number(cog) } : {}),
+        ...(Number.isFinite(sog) && Number(sog) < 102.3 ? { speed: Number(sog) * 0.514444 } : {})
+    };
+}
+
 export default class Task extends ETL {
     static name = 'etl-aishub';
     static flow = [DataFlowType.Incoming];
@@ -540,8 +553,7 @@ export default class Task extends ETL {
                         time: new Date(vessel.TIME).toISOString(),
                         start: new Date(vessel.TIME).toISOString(),
                         stale: DEFAULT_COT_STALE_MS,
-                        course: vessel.COG || 0,
-                        speed: vessel.SOG ? vessel.SOG * 0.514444 : 0,
+                        ...trackProperties(vessel.COG, vessel.SOG),
                         remarks,
                         metadata: vessel
                     },

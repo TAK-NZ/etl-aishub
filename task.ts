@@ -104,7 +104,7 @@ const Env = Type.Object({
     'VESSEL_OVERRIDES': Type.Array(Type.Object({
         MMSI: Type.Number({ description: 'MMSI number of the vessel' }),
         CoT: Type.Optional(Type.String({ description: 'Custom CoT type (e.g. a-f-S-X-M)' })),
-        icon: Type.Optional(Type.String({ description: 'Custom icon path' })),
+        icon: Type.Optional(Type.String({ description: 'Custom icon, chosen with the icon picker', '@widget': 'icon' })),
         comments: Type.Optional(Type.String({ description: 'Additional comments for vessel' }))
     }), {
         description: 'Vessel-specific CoT type and icon overrides by MMSI',

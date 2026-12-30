@@ -32,7 +32,7 @@ This ETL connects to the AISHub REST API to receive vessel position and static d
 | `API_URL` | Custom API URL (default: AISHub) | `https://data.aishub.net/ws.php` |
 | `MAX_VESSEL_AGE_MINUTES` | Only fetch vessels updated within this many minutes (sent as `maxage`). Supported by the TAK-NZ ais-proxy, which caps it at its own retention (default 60 minutes). AISHub and other APIs ignore it. | `60` |
 | `HOME_FLAG` | Home flag MID code for affiliation determination | `512` (New Zealand) |
-| `VESSEL_OVERRIDES` | Vessel-specific CoT type and icon overrides by MMSI | `[]` |
+| `VESSEL_OVERRIDES` | Vessel-specific CoT type and icon overrides by MMSI. Each entry has an `MMSI` and an optional `CoT`, `icon` and `comments`. CloudTAK shows an icon picker for `icon`, which stores `<iconset uid>/<folder>/<name>`. An `<iconset uid>:<folder>/<name>.png` value, as in `NZ-PubSafety-Vessels.csv`, is accepted as well | `[]` |
 | `DEBUG` | Enable debug logging | `false` |
 
 ## AIS Ship Type Mapping

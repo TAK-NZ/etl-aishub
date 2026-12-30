@@ -35,6 +35,16 @@ test('Incoming Input schema', async () => {
     assert.equal(schema.properties.API_URL.default, 'https://data.aishub.net/ws.php');
 });
 
+test('VESSEL_OVERRIDES icon has the icon picker hint', async () => {
+    const task = await Task.init();
+    const schema = await task.schema(SchemaType.Input, DataFlowType.Incoming);
+    const overrides = schema.properties.VESSEL_OVERRIDES;
+    assert.equal(overrides.type, 'array');
+    // CloudTAK shows the icon picker for a property with this hint, and a plain text box without it
+    assert.equal(overrides.items.properties.icon['@widget'], 'icon');
+    assert.equal(overrides.items.properties.CoT['@widget'], undefined);
+    assert.equal(overrides.items.properties.comments['@widget'], undefined);
+});
 test('Incoming Output schema', async () => {
     const task = await Task.init();
     const schema = await task.schema(SchemaType.Output, DataFlowType.Incoming);

@@ -10,6 +10,10 @@
 
 ## Version History
 ### v1.2.3
+:tada: **Added**
+- Icon picker for the `icon` of each `VESSEL_OVERRIDES` entry. CloudTAK shows an icon picker for it (`@widget: icon`), which stores `<iconset uid>/<folder>/<name>`. The value is passed on as it is, and existing `<iconset uid>:<folder>/<name>.png` values keep working
+:white_check_mark: **Tests**
+- Test that `VESSEL_OVERRIDES[].icon` carries the icon picker hint (`test/basic.test.ts`)
 :arrow_up: **Dependencies**
 - `@tak-ps/node-cot` stays on 14.69.0, the latest release. It comes in through `@tak-ps/etl` 11.6.0, which is the latest release and resolves to it. All other dependencies were already on their latest release. `typescript` stays on 6.0.3, as `typescript-eslint` requires below 6.1.0. `npm audit` reports 0 vulnerabilities
 :rocket: **Changed**

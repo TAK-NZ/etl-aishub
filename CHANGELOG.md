@@ -18,6 +18,7 @@
 - `@tak-ps/node-cot` stays on 14.69.0, the latest release. It comes in through `@tak-ps/etl` 11.6.0, which is the latest release and resolves to it. All other dependencies were already on their latest release. `typescript` stays on 6.0.3, as `typescript-eslint` requires below 6.1.0. `npm audit` reports 0 vulnerabilities
 :rocket: **Changed**
 - Align the Lambda base image (`public.ecr.aws/lambda/nodejs:26`) and the Node.js version of the GitHub Actions workflows (26) with the other ETLs
+- :pencil2: Update the licence notice in the README
 
 ### v1.2.2
 :bug: **Fixed**
